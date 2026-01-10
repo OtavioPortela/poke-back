@@ -12,3 +12,4 @@ bcrypt==4.0.1  # Versão compatível com passlib
 httpx==0.25.0
 requests==2.31.0
 asyncio==3.4.3
+ipython==8.18.1
