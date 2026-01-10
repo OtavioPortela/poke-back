@@ -1,10 +1,14 @@
 from fastapi import FastAPI
+from app.api.routes import usuarios
 
 app = FastAPI(
     title="Pokemon API",
     description="API para gerenciamento de Pokemon",
     version="1.0.0"
 )
+
+# Registrar as rotas
+app.include_router(usuarios.router)
 
 
 @app.get("/")

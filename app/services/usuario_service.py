@@ -1,13 +1,13 @@
-from warnings import deprecated
 from sqlalchemy.orm import Session
 from app.models.usuario import Usuario
 from app.schemas.usuario import UsuarioCreate
-from passlib.context import CryptContext
-
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+import bcrypt
 
 def criar_usuario(db: Session, usuario: UsuarioCreate):
-    senha_hash =pwd_context.hash(usuario.senha)
+    # Gera salt e hash da senha
+    salt = bcrypt.gensalt()
+    senha_hash = bcrypt.hashpw(usuario.senha.encode('utf-8'), salt).decode('utf-8')
+
     db_usuario = Usuario(
         nome=usuario.nome,
         email=usuario.email,

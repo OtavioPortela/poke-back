@@ -1,6 +1,5 @@
 from pydantic import BaseModel, EmailStr
 from datetime import datetime
-from typing import Optional
 
 class UsuarioBase(BaseModel):
     nome: str
@@ -13,5 +12,5 @@ class UsuarioResponse(UsuarioBase):
     id: int
     created_at: datetime
 
-    class config:
+    class Config:
         from_attributes = True
