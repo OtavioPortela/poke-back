@@ -13,6 +13,7 @@ from app.core.config import settings
 
 # Importar todos os models para o alembic detectar
 from app.models.usuario import Usuario
+from app.models.pokemons import Pokemons
 
 # this is the Alembic Config object
 config = context.config

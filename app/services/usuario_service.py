@@ -1,6 +1,7 @@
 from sqlalchemy.orm import Session
 from app.models.usuario import Usuario
 from app.schemas.usuario import UsuarioCreate
+from app.repositories.usuario_repository import get_usuario_by_id
 import bcrypt
 
 def criar_usuario(db: Session, usuario: UsuarioCreate):
@@ -17,3 +18,6 @@ def criar_usuario(db: Session, usuario: UsuarioCreate):
     db.commit()
     db.refresh(db_usuario)
     return db_usuario
+
+def buscar_usuario_id(db: Session, id: int):
+    return get_usuario_by_id(db, id)

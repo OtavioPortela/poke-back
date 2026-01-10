@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from app.api.routes import usuarios
+from app.api.routes import usuarios, pokemons
 
 app = FastAPI(
     title="Pokemon API",
@@ -9,6 +9,7 @@ app = FastAPI(
 
 # Registrar as rotas
 app.include_router(usuarios.router)
+app.include_router(pokemons.router)
 
 
 @app.get("/")
